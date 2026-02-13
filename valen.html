@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iya❤️</title>
+<style>
+/* ===== Body ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background: radial-gradient(circle at top, #1a0015, #000);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow: hidden;
+    position: relative;
+    animation: bgShift 20s ease infinite alternate;
+}
+@keyframes bgShift {
+    0% { background: radial-gradient(circle at top, #1a0015, #000); }
+    50% { background: radial-gradient(circle at top, #2b0030, #000); }
+    100% { background: radial-gradient(circle at top, #1a0015, #000); }
+}
+
+/* ===== Title ===== */
+h1 {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 4px;
+    opacity: 0;
+    animation: fadeIn 3s ease forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ===== Bouquet Container ===== */
+.bouquet {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 40px;
+    z-index: 1;
+}
+
+/* ===== Wrap Paper ===== */
+.wrap {
+    position: absolute;
+    bottom: 0;
+    width: 260px;
+    height: 180px;
+    background: linear-gradient(145deg, #ffdde1, #ff80bf);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+    transform: translateY(20px);
+    border-radius: 5px;
+}
+
+/* ===== Flower Container ===== */
+.garden { position: relative; width: 140px; height: 350px; }
+
+/* ===== Stem ===== */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 8px;
+    height: 0;
+    background: linear-gradient(#145a32,#2ecc71);
+    border-radius: 10px;
+    transform: translateX(-50%);
+    animation: growStem 3s ease forwards;
+}
+@keyframes growStem { to { height: 180px; } }
+
+/* ===== Leaves ===== */
+.leaf {
+    position: absolute;
+    width: 70px;
+    height: 35px;
+    background: #1e8449;
+    border-radius: 50px 50px 0 50px;
+    opacity: 0;
+    transform-origin: left center;
+    animation: growLeaf 2s ease forwards;
+}
+.leaf.left { bottom: 90px; left: 50%; transform: translateX(-95%) rotate(-35deg) scale(0); }
+.leaf.right { bottom: 120px; left: 50%; transform: translateX(-5%) rotate(35deg) scale(0); }
+@keyframes growLeaf { to { opacity: 1; transform: scale(1); } }
+
+/* ===== Rose Bloom ===== */
+.rose {
+    position: absolute;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    animation: bloom 2.5s ease forwards;
+}
+.garden:nth-child(1) .rose { animation-delay: 3s; }
+.garden:nth-child(2) .rose { animation-delay: 3.5s; }
+.garden:nth-child(3) .rose { animation-delay: 4s; }
+@keyframes bloom { to { transform: translateX(-50%) scale(1); } }
+
+/* ===== Petals ===== */
+.petal {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at 30% 30%, #ff9ecb, #ff4fa3);
+    border-radius: 60% 60% 50% 50%;
+    transform-origin: bottom center;
+    opacity: 0.95;
+}
+.petal:nth-child(1){ transform:rotate(0deg); }
+.petal:nth-child(2){ transform:rotate(45deg); }
+.petal:nth-child(3){ transform:rotate(90deg); }
+.petal:nth-child(4){ transform:rotate(135deg); }
+.petal:nth-child(5){ transform:rotate(180deg); }
+.petal:nth-child(6){ transform:rotate(225deg); }
+.petal:nth-child(7){ transform:rotate(270deg); }
+.petal:nth-child(8){ transform:rotate(315deg); }
+
+/* ===== Center of Rose ===== */
+.center {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #ff2f92;
+    border-radius: 50%;
+    top: 25px;
+    left: 25px;
+    box-shadow: 0 0 20px #ff80bf;
+}
+
+/* ===== Soft Glow ===== */
+.glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,150,200,0.25), transparent);
+    border-radius: 50%;
+    top: -70px;
+    left: -100px;
+    animation: pulse 3s infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+
+/* ===== Floating Petals ===== */
+.floatingPetal {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle, #ff4fa3, #ff9ecb);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: floatPetal linear infinite;
+}
+@keyframes floatPetal {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-500px) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+/* ===== Sparkles ===== */
+.sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle 2s infinite;
+}
+@keyframes twinkle {
+    0%,100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<h1>Happy Valentine's Day Baby!</h1>
+
+<div class="bouquet">
+    <div class="wrap"></div>
+
+    <!-- Flower 1 -->
+    <div class="garden">
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+        <div class="rose">
+            <div class="glow"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <!-- Flower 2 -->
+    <div class="garden">
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+        <div class="rose">
+            <div class="glow"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <!-- Flower 3 -->
+    <div class="garden">
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+        <div class="rose">
+            <div class="glow"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating petals -->
+<div class="floatingPetal" style="left: 20%; bottom: 0; animation-duration: 10s;"></div>
+<div class="floatingPetal" style="left: 50%; bottom: 0; animation-duration: 12s;"></div>
+<div class="floatingPetal" style="left: 80%; bottom: 0; animation-duration: 14s;"></div>
+
+<!-- Sparkles -->
+<div class="sparkle" style="top: 20%; left: 40%; animation-delay: 0s;"></div>
+<div class="sparkle" style="top: 10%; left: 60%; animation-delay: 1s;"></div>
+<div class="sparkle" style="top: 30%; left: 50%; animation-delay: 1.5s;"></div>
+
+</body>
+</html>
